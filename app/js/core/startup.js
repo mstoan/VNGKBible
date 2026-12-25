@@ -34,8 +34,8 @@ $(function startup() {
 					} else
 					if (ua.indexOf('windows') > -1) {
 						errorMessage =
-							'<p>Mac, Terminal</p>' +
-							'<code>/Applications/Google\\ Chrome.app/Contents/MacOS/Google\\ Chrome --allow-file-access-from-files</code>';
+							'<p>The browser cannot read the Bible texts when this page is opened directly.</p>' +
+							'<p>Close it and double-click <code>RunLocal.bat</code> in the <code>app</code> folder.</p>';
 					}
 				} else {
 					errorMessage =

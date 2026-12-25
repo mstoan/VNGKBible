@@ -44,7 +44,14 @@ var versions = null,
 	currentVersionIndex = -1;
 
 function processVersions(versionsString) {
-	versions = JSON.parse(versionsString);
+	try {
+		versions = JSON.parse(versionsString);
+	} catch (e) {
+		// the online service answers with a web page when it is unavailable:
+		// skip the deaf Bibles so that the rest of build:content still runs
+		console.log('Skipping deaf Bibles: ' + versionsUrl.split('?')[0] + ' did not return JSON');
+		return;
+	}
 	console.log(versions.length);
 
 	processNextVersion();

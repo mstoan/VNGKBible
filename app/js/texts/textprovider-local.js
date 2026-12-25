@@ -32,6 +32,7 @@ sofia.textproviders['local'] = (function() {
 						'<p>Problem loading <code>' + sofia.config.baseContentUrl + textsUrl + '</code></p>' +
 						'<p>Status: ' + textStatus + '</p>'+
 						'<p>Error: ' + errorThrown + '</p>'+
+						(window.location.protocol === 'file:' ? '<p>On Windows, close this page and double-click <code>RunLocal.bat</code> in the <code>app</code> folder.</p>' : '') +
 					'</div>'
 				);
 				modal.show().center();
