@@ -2,6 +2,33 @@ sofia.resources['vi'] = {
 	"translation": {
 		"name": "Tiếng Việt",
 		"menu": {
+			"visits": {
+				"title": "Lượt xem trang",
+				"today": "Hôm nay",
+				"days7": "7 ngày",
+				"days30": "30 ngày",
+				"total": "Tổng cộng",
+				"since": "Đếm từ",
+				"date": "Ngày",
+				"views": "Lượt xem",
+				"visitors": "Người xem",
+				"none": "Chưa có lượt xem nào.",
+				"note": "Mỗi lần vào trang tính một lượt xem; mỗi người (máy + trình duyệt) chỉ tính một lần mỗi ngày. Không tính lúc đăng nhập quản trị.",
+				"password": "Mật khẩu quản trị",
+				"login": "Đăng nhập",
+				"logout": "Đăng xuất",
+				"wrongpassword": "Sai mật khẩu.",
+				"error": "Không đọc được bộ đếm lượt xem.",
+				"wherefrom": "Người xem đến từ đâu",
+				"region": "Khu vực",
+				"regionsince": "Khu vực được ghi từ",
+				"regionnone": "Chưa có dữ liệu khu vực.",
+				"regionnote": "Khu vực được suy ra từ địa chỉ IP (tỉnh/bang, không chính xác đến thành phố); địa chỉ IP không được lưu.",
+				"local": "Mạng nội bộ",
+				"unknown": "Không rõ",
+				"timezone": "Không rõ quốc gia (theo múi giờ)",
+				"noregion": "Không rõ tỉnh/bang"
+			},
 			"search": {
 				"placeholder": "Tìm kiếm"
 			},
