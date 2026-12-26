@@ -2,33 +2,6 @@ sofia.resources['en'] = {
 	"translation": {
 		"name": "English",
 		"menu": {
-			"visits": {
-				"title": "Page views",
-				"today": "Today",
-				"days7": "7 days",
-				"days30": "30 days",
-				"total": "All time",
-				"since": "Counting since",
-				"date": "Date",
-				"views": "Views",
-				"visitors": "Visitors",
-				"none": "No views yet.",
-				"note": "Each visit to the site counts as one view; each visitor (device + browser) counts once a day. Visits while logged in as admin are not counted.",
-				"password": "Admin password",
-				"login": "Log in",
-				"logout": "Log out",
-				"wrongpassword": "Wrong password.",
-				"error": "Could not read the visit counter.",
-				"wherefrom": "Where visitors come from",
-				"region": "Region",
-				"regionsince": "Regions recorded since",
-				"regionnone": "No region data yet.",
-				"regionnote": "The region is worked out from the IP address (province/state, not the city); IP addresses are not stored.",
-				"local": "Local network",
-				"unknown": "Unknown",
-				"timezone": "Country unknown (by time zone)",
-				"noregion": "State/province unknown"
-			},
 			"labels": {
 				"about": "About",
 				"addwindow": "Add Window",

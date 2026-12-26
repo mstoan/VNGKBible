@@ -227,6 +227,33 @@ var Scroller = function(node) {
 	}
 	*/
 
+	// find the chapter before or after this one that the current text really has.
+	// data-nextid/data-previd can name a chapter from another part of the Bible (e.g., Matthew 1
+	// in a New Testament points back to Malachi 4) and TextLoader would answer with the first
+	// chapter of the text, which made Matthew 1 repeat itself
+	function get_adjacent_sectionid(section, direction) {
+		var sectionid = section.attr('data-id'),
+			adjacentid = section.attr(direction == 'next' ? 'data-nextid' : 'data-previd'),
+			textSections = currentTextInfo.sections;
+
+		// some texts don't list their sections
+		if (!textSections || textSections.length == 0) {
+			return adjacentid;
+		}
+
+		if (adjacentid != sectionid && textSections.indexOf(adjacentid) > -1) {
+			return adjacentid;
+		}
+
+		var index = textSections.indexOf(sectionid);
+
+		if (index == -1) {
+			return null;
+		}
+
+		return textSections[index + (direction == 'next' ? 1 : -1)] || null;
+	}
+
 	function load_more() {
 			
 		// measure top and bottom height
@@ -245,28 +272,22 @@ var Scroller = function(node) {
 
 		// only load if stopped
 		if (speedDelta == 0) {
+			// chapters that can be added below and above
+			var nextid = sections.length < 50 ? get_adjacent_sectionid( sections.last(), 'next' ) : null,
+				previd = sections.length < 50 ? get_adjacent_sectionid( sections.first(), 'prev' ) : null;
+
 			// add below
-			if (below_bottom < node_height*2) {
-				fragmentid = sections
-								.last() // the last chapter (bottom)
-								.attr( 'data-nextid' );
-	
-				if (fragmentid != null && fragmentid != 'null' && sections.length < 50) {
-					load('next', fragmentid);
-				}
+			if (below_bottom < node_height*2 && nextid != null && nextid != 'null') {
+				load('next', nextid);
 			}
 	
-			// add above
+			// add above (also at the end of the last chapter, where there is nothing to add below)
 			else if (above_top < node_height*2) {
 	
-				fragmentid = sections
-								.first() // the first chapter (top)
-								.attr( 'data-previd' );
+				//console.warn('load prev', previd);
 	
-				//console.warn('load prev', fragmentid);
-	
-				if (fragmentid != null && fragmentid != 'null' && sections.length < 50) {
-					load('prev',fragmentid);
+				if (previd != null && previd != 'null') {
+					load('prev', previd);
 				}
 	
 			}
@@ -283,6 +304,11 @@ var Scroller = function(node) {
 					// measure where its first child should appear
 					var first_node_of_second_section = wrapper.find('.section:eq(1)').children().first(),
 						first_node_offset_before = first_node_of_second_section.offset().top;
+	
+					// a long chapter in a short window can still be on screen
+					if (first_node_offset_before > node.offset().top) {
+						return;
+					}
 	
 					wrapper.find('.section:first').remove();
 	

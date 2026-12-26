@@ -37,9 +37,6 @@ sofia.config = {
 	// URL to about page
 	aboutPagePath: 'about.html',
 
-	// URL of server/counter.php, which counts visits (leave blank to remove the visit counter button)
-	visitCounterUrl: 'https://mstoan.isa-geek.net/VNGKBible/counter.php',
-
 	// (1) Leave blank for JSON search
 	// (2) Enter path of script that will return JSON data
 	serverSearchPath: '',
